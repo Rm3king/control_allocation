@@ -1,0 +1,70 @@
+飞控文件耦合性整理
+
+Bsp部分
+为各个处理器资源相关部分的驱动，
+如spi，串口，led，pwm，定时器这些。
+usb部分放到ti_lib中了
+
+sensor_pro 为各个外设传感器部分
+
+
+一、	general层
+1、	FcData：只有两个函数，一个是void data_save(void)，用于保存数据，在各种传感器校准以及数传文件中用到，另一个是void Para_Data_Init()，用于读取parame里的数据，只在初始化中使用一次。另外，本文件定义了很多比较重要的全局结构体，如flag，记录各种标志，具体内容在对应文档中
+2、	Filter：定义了一些滤波函数，没什么好说的
+3、	Math：定义了一些数学函数，没什么好说的
+4、	Pid：定义了姿态控制中最重要的函数，即pid函数，在LocCtrl，AttCtrl，AltCtrl中使用，分别计算位置控制，姿态控制，高度控制要输出的量，此外，本文件还定义了两个关于pid的结构体，一个是_PID_arg_st，为pid的参数结构体，通过改变参数即可改变pid的类型为普通pid，微分现行pid，带前馈的pid等，另一个是pid的数据结构体_PID_val_st，用于pid的计算。
+5、	Imu：姿态解算的文件，定义了两个较重要的结构体，一个是imu相关的全部数据_imu_st，较重要的包括四元数，旋转矩阵，欧拉角。另一个是_imu_state_st，定义了加速度计和磁力计的修正系数，还有加速度计和磁力计的修正状态，即如果刚开始修正加大系数快速到位。用于外部的函数共有4个，
+void IMU_update(float dT,_imu_state_st *,float gyr[VEC_XYZ],s32 acc[VEC_XYZ],s16 mag_val[VEC_XYZ],_imu_st *imu);这是最重要的函数，处理加速度计，陀螺仪和磁力计的数据，进行融合，用在FlightDataCal文件中，设定完成修正系数等一些内容就开始解算姿态。
+void calculate_RPY();，这个函数用于将旋转矩阵的数据转换为欧拉角，用于姿态控制的反馈量。
+void w2h_2d_trans(float w[VEC_XYZ],float ref_ax[VEC_XYZ],float h[VEC_XYZ]);
+void h2w_2d_trans(float h[VEC_XYZ],float ref_ax[VEC_XYZ],float w[VEC_XYZ]);
+这两个函数用于数据在世界系和机体系相互转化，在位置控制文件，光流文件等中使用
+6、	Sensor_Basic：这个文件将传感器的数据进行初步的处理，即计算偏移量，定义了两个较重要的结构体，_sensor_st，这个结构体用于存储传感器的原始数据，初步处理完成的数据，校准完成标志位等，_center_pos_st，这个结构体用于处理机体重心与惯性传感器不在同一点时旋转带来的加速度误差。函数有以下3个：
+void Sensor_Basic_Init(void);只在初始化中使用一次
+void Sensor_Data_Prepare(u8 dT_ms);这个函数是数据初步处理的函数，是线程之一
+void Center_Pos_Set(void);这个函数设定惯性传感器和机体重心的相对位置，在初始化和parameter写入偏移量时各使用一次
+7、	MotionCal：这个文件进行高度数据的融合，定义了一些高度相关的数据 wcz_acc_fus，wcz_spe_fus，wcz_hei_fus分别为高度方向处理完的加速度，速度和高度，用于高度环和高度速度环的反馈值。函数有以下两个：
+void WCZ_Data_Calc(u8 dT_ms,u8 wcz_f_pause,s32 wcz_acc_get,s32 ref_height);此函数用于高度数据融合，在FlightDataCal中使用
+void WCZ_Data_Reset()用于复位高度融合中的数据，在FlightCtrl中复位重力方向时重置所有关于高度的数据。
+8、	navigate：这个文件中没有任何有用到的内容。
+
+二、	specific层
+1、	AltCtrl：高度环和高度速度环，函数共5个，2个在FlightCtrl的pid初始化中，用于写入高度环和高度速度环的pid参数值，两个是线程，用于解算电机动力中油门部分，还有一个void Auto_Take_Off_Land_Task(u8 dT_ms);，只使用过一次，也在本文件内，用于无人机的起飞和降落
+2、	AttCtrl：角度环和角速度环，函数共6个，2个在FlightCtrl的pid初始化中，写入pid相关参数，2个是线程，用于解算电机动力中油门以外的3个量，还有两个用于改变ki系数，在FlightCtrl中控制参数改变任务中有用到
+3、	Power：测量电池的电压值，进行低通滤波处理，如果电压较低，则禁止解锁等操作，只有这一个函数，是线程之一
+4、	MororCtrl：也只有一个函数，线程之一，把高度速度环和3个角速度环的输出结果进行处理，转换为电机的PWM。
+5、	FlightCtrl：这个文件中函数较多，包含对遥控的处理等 
+void All_PID_Init(void);全部pid参数的设定
+void one_key_take_off(void);一键起飞，FlyCtrl中的指令
+void one_key_land(void);一键降落，FlyCtrl中的指令
+void one_key_take_off_task(u16 dt_ms);起飞任务，在AltCtrl中，用于延时
+void ctrl_parameter_change_task(void);改变参数的函数，改变的是角度环的参数，在起飞时进行特殊处理
+void Flight_State_Task(u8,s16 *CH_N);线程之一，对遥控器的数据进行处理，进行目标量的设定
+void Flight_Mode_Set(u8 dT_ms);线程之一，对遥控的数据处理，进行飞控状态的改变，共有3种状态，姿态模式，定点模式，返航模式
+void Swtich_State_Task(u8 dT_ms);线程之一，判断各个传感器是否能正常使用
+6、	FlightDataCal：这个文件是对传感器的数据的进一步处理
+void Fc_Sensor_Get(void);对传感器数据的读取
+void IMU_Update_Task(u8 dT_ms);线程之一，更新IMU的数据
+void Mag_Update_Task(u8 dT_ms);线程之一，更新磁力计的数据
+void WCZ_Acc_Get_Task(void);线程之一，得到z方向的加速度，其实就是对imu的数据进行低通滤波
+void WCZ_Fus_Task(u8 dT_ms);线程之一，是高度数据融合的函数
+7、	MagProcess：磁力数据处理，定义了一个结构体_mag_cal_st用于存储磁力计的数据，还有磁力数据的修正状态。函数有1个
+void Mag_Data_Deal_Task(u8 dT_ms,s16 mag_in[],float z_vec_z,float gyro_deg_x,float gyro_deg_z);磁力数据的处理任务，在FlightDataCal中使用，在磁力计数据更新函数中使用
+8、	LocCtrl：位置速度环的文件，共2个函数，一个是对PID的计算，是线程之一，另一个是pid参数的初始化，用在FlightCtrl中的全部pid参数初始化函数中
+三、	Application层
+1、	led：各种情况时灯光的信息处理
+void LED_1ms_DRV(void );led的1ms驱动，在1ms定时中断中使用
+void LED_Task2(u8 dT_ms);线程之一，处理灯光信息
+2、	RC：对遥控器数据的初步处理文件，CH[]存储遥控的数据，用于目标量设定
+void Remote_Control_Init(void);遥控模式初始化，在初始化函数中使用
+void RC_duty_task(u8 dT_ms);遥控器处理任务，线程之一
+void ch_watch_dog_feed(u8 ch_n);遥控的看门狗处理，在底层的RCIn文件中用到
+3、	DT：本文件用于与上位机进行通信
+4、	FlyCtrl：这个文件用于对飞机进行直接的控制
+void Ano_CmdCtrl(u16 value,u16 speed , u16 cmd);直接输入值，速度和模式即可
+void FlyCtrl_Task(u8 dT_ms);线程之一，处理上一个函数输入进来的量
+void FlyCtrlDataAnl(u8 *data);这个函数是处理上位机的额指令进行控制
+void FlyCtrlReset(void);复位操作，在改变指令时调用此函数
+5、	Parameter：参数配置文件，与eeprom交互，进行参数的读写
+6、	Program_User：将OPMV中的结果传递到飞控的目标量设定中
+7、	Schedule：对线程进行安排，通过20602的1ms中断对飞机进行控制

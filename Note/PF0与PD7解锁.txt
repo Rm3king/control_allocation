@@ -1,0 +1,25 @@
+TM4的PD7和PF0解锁问题
+
+TM4这块单片机的PD7和PF0引脚默认是不可屏蔽中断（NMI）,所以不可以直接使用。
+
+在使用这两个引脚时要加上解锁代码：
+
+PD7解锁代码
+
+/* Unlock PD7 */
+HWREG(GPIO_PORTD_BASE + GPIO_O_LOCK) = GPIO_LOCK_KEY;
+HWREG(GPIO_PORTD_BASE + GPIO_O_CR)  |= GPIO_PIN_7;
+HWREG(GPIO_PORTD_BASE + GPIO_O_LOCK) = 0x00;
+
+
+PF0解锁代码
+/* Unlock PF0 */
+HWREG(GPIO_PORTF_BASE + GPIO_O_LOCK) = GPIO_LOCK_KEY;
+HWREG(GPIO_PORTF_BASE + GPIO_O_CR) |= GPIO_PIN_0;
+HWREG(GPIO_PORTF_BASE + GPIO_O_LOCK) = 0x00;
+
+
+
+————————————————
+版权声明：本文为CSDN博主「BeautyChild」的原创文章，遵循CC 4.0 BY-SA版权协议，转载请附上原文出处链接及本声明。
+原文链接：https://blog.csdn.net/D_XingGuang/article/details/89353795

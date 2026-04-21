@@ -1,0 +1,107 @@
+Dependencies for Project 'TM4C_Quadrotor', Target 'Target 1': (DO NOT MODIFY !)
+F (..\APP\main.c)(0x5F0526D6)(--c99 -c --cpu Cortex-M4.fp -g -O0 --apcs=interwork --split_sections -I ..\TI_lib\src -I ..\TI_lib\inc -I ..\TI_lib\inc\driver_hw -I ..\TI_lib\inc\driver_inc -I ..\TI_lib\inc\driver_usb -I ..\TI_lib\inc\driver_usb\device -I ..\APP -I ..\Bsp -I ..\Control_base -I ..\Sensor_Pro-I.\RTE\_Target_1-IC:\Keil_v5\ARM\PACK\Keil\TM4C_DFP\1.1.0\Device\Include\TM4C123-IC:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="524" -DTM4C123GH6PM -DTARGET_IS_TM4C123_RB1 -DPART_TM4C123GH6PM-o .\objects\main.o --omf_browse .\objects\main.crf --depend .\objects\main.d)
+I (..\APP\main.h)(0x5F0524EA)
+I (..\TI_lib\inc\TM4C123G.h)(0x550F8DCC)
+I (..\TI_lib\inc\core_cm4.h)(0x5C8F4DD4)
+I (C:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x588B8344)
+I (..\TI_lib\inc\cmsis_version.h)(0x5B971444)
+I (..\TI_lib\inc\cmsis_compiler.h)(0x5C8F4DD4)
+I (..\TI_lib\inc\cmsis_armcc.h)(0x5C8F4DD4)
+I (..\TI_lib\inc\mpu_armv7.h)(0x5C8F4DD4)
+I (..\TI_lib\inc\system_TM4C123.h)(0x5C557B30)
+I (..\TI_lib\inc\rom.h)(0x5CDA5D37)
+I (..\TI_lib\inc\rom_map.h)(0x56F61780)
+I (..\TI_lib\inc\driver_inc\sysctl.h)(0x5C62B61E)
+I (C:\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x588B8344)
+I (..\TI_lib\inc\driver_inc\gpio.h)(0x5C666875)
+I (..\TI_lib\inc\driver_inc\pin_map.h)(0x578B42CD)
+I (..\Bsp\bsp_test.h)(0x5F043175)
+I (..\TI_lib\inc\driver_inc\usb.h)(0x578B42CD)
+I (..\TI_lib\inc\driver_hw\hw_ints.h)(0x5CD62FE4)
+I (..\TI_lib\inc\driver_usb\usblib.h)(0x5CD63038)
+I (..\TI_lib\inc\driver_usb\usbcdc.h)(0x5CD63038)
+I (..\TI_lib\inc\driver_usb\usb-ids.h)(0x5CD63038)
+I (..\TI_lib\inc\driver_usb\device\usbdevice.h)(0x5CD63039)
+I (..\TI_lib\inc\driver_usb\device\usbdevicepriv.h)(0x5CE7D8D4)
+I (..\TI_lib\inc\driver_usb\device\usbdcdc.h)(0x5CE7D4AE)
+I (..\TI_lib\inc\usb_serial_structs.h)(0x5CE7D92A)
+I (..\Bsp\my_usb.h)(0x5F052667)
+F (..\Bsp\My_Usb.c)(0x5F041B5C)(--c99 -c --cpu Cortex-M4.fp -g -O0 --apcs=interwork --split_sections -I ..\TI_lib\src -I ..\TI_lib\inc -I ..\TI_lib\inc\driver_hw -I ..\TI_lib\inc\driver_inc -I ..\TI_lib\inc\driver_usb -I ..\TI_lib\inc\driver_usb\device -I ..\APP -I ..\Bsp -I ..\Control_base -I ..\Sensor_Pro-I.\RTE\_Target_1-IC:\Keil_v5\ARM\PACK\Keil\TM4C_DFP\1.1.0\Device\Include\TM4C123-IC:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="524" -DTM4C123GH6PM -DTARGET_IS_TM4C123_RB1 -DPART_TM4C123GH6PM-o .\objects\my_usb.o --omf_browse .\objects\my_usb.crf --depend .\objects\my_usb.d)
+I (..\Bsp\my_usb.h)(0x5F052667)
+I (..\APP\main.h)(0x5F0524EA)
+I (..\TI_lib\inc\TM4C123G.h)(0x550F8DCC)
+I (..\TI_lib\inc\core_cm4.h)(0x5C8F4DD4)
+I (C:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x588B8344)
+I (..\TI_lib\inc\cmsis_version.h)(0x5B971444)
+I (..\TI_lib\inc\cmsis_compiler.h)(0x5C8F4DD4)
+I (..\TI_lib\inc\cmsis_armcc.h)(0x5C8F4DD4)
+I (..\TI_lib\inc\mpu_armv7.h)(0x5C8F4DD4)
+I (..\TI_lib\inc\system_TM4C123.h)(0x5C557B30)
+I (..\TI_lib\inc\rom.h)(0x5CDA5D37)
+I (..\TI_lib\inc\rom_map.h)(0x56F61780)
+I (..\TI_lib\inc\driver_inc\sysctl.h)(0x5C62B61E)
+I (C:\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x588B8344)
+I (..\TI_lib\inc\driver_inc\gpio.h)(0x5C666875)
+I (..\TI_lib\inc\driver_inc\pin_map.h)(0x578B42CD)
+I (..\TI_lib\inc\driver_inc\usb.h)(0x578B42CD)
+I (..\TI_lib\inc\driver_hw\hw_ints.h)(0x5CD62FE4)
+I (..\TI_lib\inc\driver_usb\usblib.h)(0x5CD63038)
+I (..\TI_lib\inc\driver_usb\usbcdc.h)(0x5CD63038)
+I (..\TI_lib\inc\driver_usb\usb-ids.h)(0x5CD63038)
+I (..\TI_lib\inc\driver_usb\device\usbdevice.h)(0x5CD63039)
+I (..\TI_lib\inc\driver_usb\device\usbdevicepriv.h)(0x5CE7D8D4)
+I (..\TI_lib\inc\driver_usb\device\usbdcdc.h)(0x5CE7D4AE)
+I (..\TI_lib\inc\usb_serial_structs.h)(0x5CE7D92A)
+F (..\Bsp\Bsp_Test.c)(0x5F0520DA)(--c99 -c --cpu Cortex-M4.fp -g -O0 --apcs=interwork --split_sections -I ..\TI_lib\src -I ..\TI_lib\inc -I ..\TI_lib\inc\driver_hw -I ..\TI_lib\inc\driver_inc -I ..\TI_lib\inc\driver_usb -I ..\TI_lib\inc\driver_usb\device -I ..\APP -I ..\Bsp -I ..\Control_base -I ..\Sensor_Pro-I.\RTE\_Target_1-IC:\Keil_v5\ARM\PACK\Keil\TM4C_DFP\1.1.0\Device\Include\TM4C123-IC:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="524" -DTM4C123GH6PM -DTARGET_IS_TM4C123_RB1 -DPART_TM4C123GH6PM-o .\objects\bsp_test.o --omf_browse .\objects\bsp_test.crf --depend .\objects\bsp_test.d)
+I (..\Bsp\bsp_test.h)(0x5F043175)
+I (..\APP\main.h)(0x5F0524EA)
+I (..\TI_lib\inc\TM4C123G.h)(0x550F8DCC)
+I (..\TI_lib\inc\core_cm4.h)(0x5C8F4DD4)
+I (C:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x588B8344)
+I (..\TI_lib\inc\cmsis_version.h)(0x5B971444)
+I (..\TI_lib\inc\cmsis_compiler.h)(0x5C8F4DD4)
+I (..\TI_lib\inc\cmsis_armcc.h)(0x5C8F4DD4)
+I (..\TI_lib\inc\mpu_armv7.h)(0x5C8F4DD4)
+I (..\TI_lib\inc\system_TM4C123.h)(0x5C557B30)
+I (..\TI_lib\inc\rom.h)(0x5CDA5D37)
+I (..\TI_lib\inc\rom_map.h)(0x56F61780)
+I (..\TI_lib\inc\driver_inc\sysctl.h)(0x5C62B61E)
+I (C:\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x588B8344)
+I (..\TI_lib\inc\driver_inc\gpio.h)(0x5C666875)
+I (..\TI_lib\inc\driver_inc\pin_map.h)(0x578B42CD)
+I (..\TI_lib\inc\driver_inc\usb.h)(0x578B42CD)
+I (..\TI_lib\inc\driver_hw\hw_ints.h)(0x5CD62FE4)
+I (..\TI_lib\inc\driver_usb\usblib.h)(0x5CD63038)
+I (..\TI_lib\inc\driver_usb\usbcdc.h)(0x5CD63038)
+I (..\TI_lib\inc\driver_usb\usb-ids.h)(0x5CD63038)
+I (..\TI_lib\inc\driver_usb\device\usbdevice.h)(0x5CD63039)
+I (..\TI_lib\inc\driver_usb\device\usbdevicepriv.h)(0x5CE7D8D4)
+I (..\TI_lib\inc\driver_usb\device\usbdcdc.h)(0x5CE7D4AE)
+I (..\TI_lib\inc\usb_serial_structs.h)(0x5CE7D92A)
+I (..\Bsp\my_usb.h)(0x5F052667)
+F (..\TI_lib\src\startup_TM4C123.s)(0x5C39789B)(--cpu Cortex-M4.fp -g --apcs=interwork -I.\RTE\_Target_1-IC:\Keil_v5\ARM\PACK\Keil\TM4C_DFP\1.1.0\Device\Include\TM4C123-IC:\Keil_v5\ARM\CMSIS\Include--pd "__UVISION_VERSION SETA 524" --pd "TM4C123GH6PM SETA 1"--list .\listings\startup_tm4c123.lst --xref -o .\objects\startup_tm4c123.o --depend .\objects\startup_tm4c123.d)
+F (..\TI_lib\src\system_TM4C123.c)(0x5C5593AA)(--c99 -c --cpu Cortex-M4.fp -g -O0 --apcs=interwork --split_sections -I ..\TI_lib\src -I ..\TI_lib\inc -I ..\TI_lib\inc\driver_hw -I ..\TI_lib\inc\driver_inc -I ..\TI_lib\inc\driver_usb -I ..\TI_lib\inc\driver_usb\device -I ..\APP -I ..\Bsp -I ..\Control_base -I ..\Sensor_Pro-I.\RTE\_Target_1-IC:\Keil_v5\ARM\PACK\Keil\TM4C_DFP\1.1.0\Device\Include\TM4C123-IC:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="524" -DTM4C123GH6PM -DTARGET_IS_TM4C123_RB1 -DPART_TM4C123GH6PM-o .\objects\system_tm4c123.o --omf_browse .\objects\system_tm4c123.crf --depend .\objects\system_tm4c123.d)
+I (C:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x588B8344)
+I (..\TI_lib\inc\TM4C123G.h)(0x550F8DCC)
+I (..\TI_lib\inc\core_cm4.h)(0x5C8F4DD4)
+I (..\TI_lib\inc\cmsis_version.h)(0x5B971444)
+I (..\TI_lib\inc\cmsis_compiler.h)(0x5C8F4DD4)
+I (..\TI_lib\inc\cmsis_armcc.h)(0x5C8F4DD4)
+I (..\TI_lib\inc\mpu_armv7.h)(0x5C8F4DD4)
+I (..\TI_lib\inc\system_TM4C123.h)(0x5C557B30)
+F (..\TI_lib\src\usb_serial_structs.c)(0x5CE7E4EA)(--c99 -c --cpu Cortex-M4.fp -g -O0 --apcs=interwork --split_sections -I ..\TI_lib\src -I ..\TI_lib\inc -I ..\TI_lib\inc\driver_hw -I ..\TI_lib\inc\driver_inc -I ..\TI_lib\inc\driver_usb -I ..\TI_lib\inc\driver_usb\device -I ..\APP -I ..\Bsp -I ..\Control_base -I ..\Sensor_Pro-I.\RTE\_Target_1-IC:\Keil_v5\ARM\PACK\Keil\TM4C_DFP\1.1.0\Device\Include\TM4C123-IC:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="524" -DTM4C123GH6PM -DTARGET_IS_TM4C123_RB1 -DPART_TM4C123GH6PM-o .\objects\usb_serial_structs.o --omf_browse .\objects\usb_serial_structs.crf --depend .\objects\usb_serial_structs.d)
+I (C:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x588B8344)
+I (C:\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x588B8344)
+I (..\TI_lib\inc\driver_hw\hw_types.h)(0x5CD62FE4)
+I (..\TI_lib\inc\driver_inc\usb.h)(0x578B42CD)
+I (..\TI_lib\inc\driver_usb\usblib.h)(0x5CD63038)
+I (..\TI_lib\inc\driver_usb\usbcdc.h)(0x5CD63038)
+I (..\TI_lib\inc\driver_usb\usb-ids.h)(0x5CD63038)
+I (..\TI_lib\inc\driver_usb\device\usbdevice.h)(0x5CD63039)
+I (..\TI_lib\inc\driver_usb\device\usbdevicepriv.h)(0x5CE7D8D4)
+I (..\TI_lib\inc\driver_usb\device\usbdcdc.h)(0x5CE7D4AE)
+I (..\TI_lib\inc\usb_serial_structs.h)(0x5CE7D92A)
+F (..\TI_lib\inc\usb_serial_structs.h)(0x5CE7D92A)()
+F (..\TI_lib\driverlib.lib)(0x5CD597AF)()
+F (..\TI_lib\usblib.lib)(0x5CD6303A)()
+F (..\Note\ ±÷”…Ë÷√.txt)(0x5F043076)()
